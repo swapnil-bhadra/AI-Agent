@@ -31,7 +31,7 @@ while(True):
             break
 
         if tools:
-            messages.append("role": "assistant", "content": full_response, "tool_calls":tools)
+            messages.append({"role": "assistant", "content": full_response, "tool_calls":tools})
         
         for tool_call in tools:
             log(tool_call)
