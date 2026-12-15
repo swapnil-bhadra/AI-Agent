@@ -1,0 +1,157 @@
+NORTHBRIDGE INSTITUTE OF TECHNOLOGY
+WEEKLY CLASS ROUTINE
+
+Term: Monsoon 2026
+Programme: B.Tech Computer Science
+Semester: 5
+
+Routine Version: 1.7
+Last Updated: 05 August 2026
+
+All times are local campus time.
+Room changes are announced on the Student Portal.
+
+MONDAY
+
+09:00-10:00
+Design and Analysis of Algorithms (CS501)
+Room: A-204
+Faculty: Dr. Meera Sen
+
+10:00-11:00
+Database Systems (CS503)
+Room: A-204
+Faculty: Prof. Arjun Rao
+
+11:15-12:15
+Computer Networks (CS505)
+Room: B-110
+Faculty: Dr. N. Iyer
+
+13:00-15:00
+Database Systems Lab (CS503L)
+Room: Lab C-02
+Faculty: Ms. Ritu Das
+
+TUESDAY
+
+09:00-10:00
+Operating Systems (CS502)
+Room: A-105
+Faculty: Prof. Kabir Shah
+
+10:00-11:00
+Design and Analysis of Algorithms (CS501)
+Room: A-105
+Faculty: Dr. Meera Sen
+
+11:15-12:15
+Probability and Statistics (MA501)
+Room: B-204
+Faculty: Dr. Leena Roy
+
+14:00-16:00
+Operating Systems Lab (CS502L)
+Room: Lab C-01
+Faculty: Mr. Dev Menon
+
+WEDNESDAY
+
+09:00-10:00
+Computer Networks (CS505)
+Room: B-110
+Faculty: Dr. N. Iyer
+
+10:00-11:00
+Database Systems (CS503)
+Room: A-204
+Faculty: Prof. Arjun Rao
+
+11:15-12:15
+Software Engineering (CS507)
+Room: A-105
+Faculty: Ms. Ananya Bose
+
+13:00-14:00
+Probability and Statistics (MA501)
+Room: B-204
+Faculty: Dr. Leena Roy
+
+THURSDAY
+
+09:00-10:00
+Design and Analysis of Algorithms (CS501)
+Room: A-105
+Faculty: Dr. Meera Sen
+
+10:00-11:00
+Operating Systems (CS502)
+Room: A-105
+Faculty: Prof. Kabir Shah
+
+11:15-12:15
+Software Engineering (CS507)
+Room: A-105
+Faculty: Ms. Ananya Bose
+
+14:00-16:00
+Computer Networks Lab (CS505L)
+Room: Lab C-03
+Faculty: Mr. S. Banerjee
+
+FRIDAY
+
+09:00-10:00
+Database Systems (CS503)
+Room: A-204
+Faculty: Prof. Arjun Rao
+
+10:00-11:00
+Probability and Statistics (MA501)
+Room: B-204
+Faculty: Dr. Leena Roy
+
+11:15-12:15
+Operating Systems (CS502)
+Room: A-105
+Faculty: Prof. Kabir Shah
+
+13:00-14:00
+Software Engineering Tutorial (CS507T)
+Room: A-105
+Faculty: Ms. Ananya Bose
+
+SATURDAY
+
+10:00-12:00
+Programming Practice (CS509)
+Room: Computing Centre 1
+Faculty: Mr. Dev Menon
+
+12:15-13:15
+Faculty Mentoring
+Room: D-105
+Faculty: Assigned mentor
+
+GENERAL SCHEDULE NOTES
+
+- Lunch break is normally 12:15 PM to 1:00 PM.
+- There are no regular theory classes on Sunday.
+- Students should check the Student Portal for room changes, cancelled classes, and additional sessions.
+- Laboratory sessions require attendance in the assigned lab.
+- Students may not attend a different batch without written permission.
+- A class listed in this routine may be rescheduled during examination weeks or institute events.
+
+QUICK LOOKUP
+
+Algorithms is taught by Dr. Meera Sen.
+
+Database Systems is taught by Prof. Arjun Rao.
+
+Operating Systems is taught by Prof. Kabir Shah.
+
+Computer Networks is taught by Dr. N. Iyer.
+
+Software Engineering is taught by Ms. Ananya Bose.
+
+The Computer Networks Lab is on Thursday from 2:00 PM to 4:00 PM in Lab C-03.
