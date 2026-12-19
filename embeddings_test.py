@@ -140,7 +140,26 @@ else:
     print(f"Created and embedded {len(chunks)} chunks and saved to the vector store file {VECTOR_STORE_FILE}")
 
 
-print(f"We have embedded {len(chunks)} chunks from our Knowledge Base")
+# print(f"We have embedded {len(chunks)} chunks from our Knowledge Base")
 
-user_query = "What are the benefits of Maternity Leave ?"
-test(user_query, chunks, 3)
+# user_query = "What are the benefits of Maternity Leave ?"
+# test(user_query, chunks, 3)
+
+def search(query, top_k=10):
+    query_vector = get_embedding(query)
+
+    results = []
+    for chunk in chunks:
+        score = cosine_similarity(query_vector, chunk["vector"])
+        results.append(
+            {
+                "score" : float(score),
+                "source": chunk["source"],
+                "chunk_id": chunk["chunk_id"],
+                "text": chunk["text"],
+                "size": len(chunk["text"])
+            }
+        )
+
+    results.sort(key=lambda rec: rec["score"], reverse=True)
+    return results[:top_k]

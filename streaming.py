@@ -5,6 +5,8 @@ from openai import OpenAI
 from dotenv import load_dotenv
 from types import SimpleNamespace
 
+from tools import tools
+
 load_dotenv()
 
 client = OpenAI(
@@ -19,6 +21,7 @@ def getMessage(messages):
     stream = client.chat.completions.create(
         model=os.getenv("MODEL"),
         messages=messages,
+        tools = tools,
         stream=True,
     )
 
@@ -46,5 +49,6 @@ def getMessage(messages):
                 if tc.function and tc.function.arguments:
                     obj.function.arguments += tc.function.arguments
 
+    print(calls)
 
     return (full_response, calls) 

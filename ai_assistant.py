@@ -1,42 +1,107 @@
+
 from openai import OpenAI
-import os 
+import os
 from dotenv import load_dotenv
-from tools import tools, run_tool
-import json
+
+from tools import tools as available_tools, run_tool
 from Utilities.utilities import log
-import streaming_tools
 from streaming import getMessage
 
 load_dotenv()
 
-client = OpenAI(base_url=os.getenv("base_url"), api_key = os.getenv("api_key"))
-messages = []
-messages.append({"role" : "system","content" : "act like a AI assistant and answer in as less words as possible. do not use tools unless necessary."})
+client = OpenAI(
+    base_url=os.getenv("base_url"),
+    api_key=os.getenv("api_key")
+)
 
+MAX_STEPS = int(os.getenv("MAX_STEPS", 5))
 
-MAX_STEPS = int(os.getenv("MAX_STEPS"))
+messages = [
+    {
+        "role": "system",
+        "content": """
+        You are an AI assistant.
 
-while(True):
+        Keep answers concise.
 
-    question = input("Ask your question: ")
-    messages.append({"role" : "user","content" : question})
+        You have access to a knowledge base through the
+        search_knowledge_base tool.
+
+        Whenever a user asks about information contained
+        in the knowledge base, retrieve relevant context
+        before answering.
+
+        Base your answers on the retrieved context.
+        If the retrieved context does not contain the answer,
+        explicitly state that you couldn't find the information.
+
+        Do not invent information from the knowledge base.
+        """
+    }
+]
+
+while True:
+
+    question = input("\nAsk your question: ")
+
+    if question.lower() in ["exit", "quit"]:
+        break
+
+    messages.append({
+        "role": "user",
+        "content": question
+    })
+
     full_response = ""
 
     for _ in range(MAX_STEPS):
 
-        full_response, tools = getMessage(messages)
+        full_response, tool_calls = getMessage(messages)
 
-        #print(full_response)
-        if not tools:
+        if not tool_calls:
             break
 
-        if tools:
-            messages.append({"role": "assistant", "content": full_response, "tool_calls":tools})
-        
-        for tool_call in tools:
-            log(tool_call)
-            result = run_tool(tool_call)
-            messages.append({"role":"tool", "tool_call_id":tool_call.id, "content":str(result)})
+        # Convert dictionary of tool-call objects into
+        # JSON-serializable dictionaries.
+        serialized_tool_calls = [
+            {
+                "id": tool.id,
+                "type": "function",
+                "function": {
+                    "name": tool.function.name,
+                    "arguments": tool.function.arguments
+                }
+            }
+            for tool in tool_calls.values()
+        ]
 
-    messages.append({"role":"assistant", "content":full_response})
-    print("AI: ",(full_response or ""))
+        # Append assistant tool-call message.
+        messages.append({
+            "role": "assistant",
+            "content": full_response,
+            "tool_calls": serialized_tool_calls
+        })
+
+        # Execute each tool.
+        for tool_index, tool in tool_calls.items():
+
+            log(f"Executing tool: {tool.function.name}")
+
+            result = run_tool(tool)
+
+            messages.append({
+                "role": "tool",
+                "tool_call_id": tool.id,
+                "content": str(result)
+            })
+
+    else:
+        log("Maximum tool execution steps reached.")
+
+    # Append final assistant response.
+    messages.append({
+        "role": "assistant",
+        "content": full_response or ""
+    })
+
+    print("\nAI:", full_response or "")
